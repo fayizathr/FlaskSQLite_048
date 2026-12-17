@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manajemen Data Mahasiswa</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Manajemen Data Mahasiswa</h1>
+    <p class="subtitle">Aplikasi Flask SQLite - CRUD Mahasiswa</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="alert {{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="card">
+        <h2>Tambah Mahasiswa</h2>
+
+        <form method="POST" action="/">
+            <label>NIM</label>
+            <input type="text" name="nim" placeholder="Masukkan NIM" required>
+
+            <label>Nama Lengkap</label>
+            <input type="text" name="nama" placeholder="Masukkan nama" required>
+
+            <label>Jurusan</label>
+            <input type="text" name="jurusan" placeholder="Masukkan jurusan" required>
+
+            <label>Email</label>
+            <input type="email" name="email" placeholder="Masukkan email" required>
+
+            <button type="submit">Tambah Data</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>Daftar Mahasiswa</h2>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>NIM</th>
+                        <th>Nama</th>
+                        <th>Jurusan</th>
+                        <th>Email</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for m in mahasiswa %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ m.nim }}</td>
+                        <td>{{ m.nama }}</td>
+                        <td>{{ m.jurusan }}</td>
+                        <td>{{ m.email }}</td>
+                        <td class="actions">
+                            <a class="edit"
+                               href="{{ url_for('edit', id=m.id) }}">
+                                Edit
+                            </a>
+
+                            <form method="POST"
+                                  action="{{ url_for('hapus', id=m.id) }}"
+                                  onsubmit="return confirm('Yakin ingin menghapus data ini?')">
+                                <button class="delete" type="submit">
+                                    Hapus
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="6">Belum ada data mahasiswa.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
